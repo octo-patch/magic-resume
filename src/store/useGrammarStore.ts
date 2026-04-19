@@ -100,7 +100,9 @@ export const useGrammarStore = create<GrammarStore>((set, get) => ({
       openaiModelId,
       openaiApiEndpoint,
       geminiApiKey,
-      geminiModelId
+      geminiModelId,
+      minimaxApiKey,
+      minimaxModelId,
     } = useAIConfigStore.getState();
 
     const config = AI_MODEL_CONFIGS[selectedModel];
@@ -111,7 +113,9 @@ export const useGrammarStore = create<GrammarStore>((set, get) => ({
           ? openaiApiKey
           : selectedModel === "gemini"
             ? geminiApiKey
-            : deepseekApiKey;
+            : selectedModel === "minimax"
+              ? minimaxApiKey
+              : deepseekApiKey;
     const modelId =
       selectedModel === "doubao"
         ? doubaoModelId
@@ -119,7 +123,9 @@ export const useGrammarStore = create<GrammarStore>((set, get) => ({
           ? openaiModelId
           : selectedModel === "gemini"
             ? geminiModelId
-            : deepseekModelId;
+            : selectedModel === "minimax"
+              ? minimaxModelId
+              : deepseekModelId;
 
     set({ isChecking: true });
 

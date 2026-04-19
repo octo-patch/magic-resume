@@ -93,25 +93,27 @@ export const Route = createFileRoute("/api/grammar")({
             });
           }
 
+          const grammarBody: Record<string, unknown> = {
+            model: modelConfig.requiresModelId ? model : modelConfig.defaultModel,
+            messages: [
+              {
+                role: "system",
+                content: systemPrompt
+              },
+              {
+                role: "user",
+                content
+              }
+            ],
+          };
+          if (modelConfig.supportsResponseFormat !== false) {
+            grammarBody.response_format = { type: "json_object" };
+          }
+
           const response = await fetch(modelConfig.url(apiEndpoint), {
             method: "POST",
             headers: modelConfig.headers(apiKey),
-            body: JSON.stringify({
-              model: modelConfig.requiresModelId ? model : modelConfig.defaultModel,
-              response_format: {
-                type: "json_object"
-              },
-              messages: [
-                {
-                  role: "system",
-                  content: systemPrompt
-                },
-                {
-                  role: "user",
-                  content
-                }
-              ]
-            })
+            body: JSON.stringify(grammarBody),
           });
 
           const raw = await response.text();

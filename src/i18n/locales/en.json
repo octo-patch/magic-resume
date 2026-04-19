@@ -210,6 +210,12 @@
           "description": "Supports polish, grammar check, and PDF image resume import. Recommended model: gemini-flash-latest",
           "apiKey": "Gemini API Key",
           "modelId": "Gemini Model ID"
+        },
+        "minimax": {
+          "title": "MiniMax",
+          "description": "Get API key from MiniMax Platform. Supports MiniMax-M2.7 and MiniMax-M2.7-highspeed models",
+          "apiKey": "MiniMax API Key",
+          "modelId": "Model ID (e.g. MiniMax-M2.7)"
         }
       }
     },

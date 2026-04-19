@@ -211,6 +211,12 @@
           "description": "支持润色、语法检查和 PDF 图片识别导入。推荐模型 ID：gemini-flash-latest",
           "apiKey": "Gemini API Key",
           "modelId": "Gemini 模型 ID"
+        },
+        "minimax": {
+          "title": "MiniMax",
+          "description": "在 MiniMax 开放平台获取 API 密钥。支持 MiniMax-M2.7 和 MiniMax-M2.7-highspeed 模型",
+          "apiKey": "MiniMax API Key",
+          "modelId": "模型 ID（如 MiniMax-M2.7）"
         }
       }
     },
@@ -239,7 +245,6 @@
         "name": "极简模板",
         "description": "大面积留白，干净纯粹的排版风格"
       },
-
       "elegant": {
         "name": "优雅模板",
         "description": "居中标题单列设计，具有高级感的分隔线"

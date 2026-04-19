@@ -1,4 +1,4 @@
-export type AIModelType = "doubao" | "deepseek" | "openai" | "gemini";
+export type AIModelType = "doubao" | "deepseek" | "openai" | "gemini" | "minimax";
 
 export interface AIValidationContext {
   doubaoApiKey?: string;
@@ -10,6 +10,8 @@ export interface AIValidationContext {
   openaiApiEndpoint?: string;
   geminiApiKey?: string;
   geminiModelId?: string;
+  minimaxApiKey?: string;
+  minimaxModelId?: string;
 }
 
 export interface AIModelConfig {
@@ -18,6 +20,7 @@ export interface AIModelConfig {
   defaultModel?: string;
   headers: (apiKey: string) => Record<string, string>;
   validate: (context: AIValidationContext) => boolean;
+  supportsResponseFormat?: boolean;
 }
 
 export const AI_MODEL_CONFIGS: Record<AIModelType, AIModelConfig> = {
@@ -57,5 +60,16 @@ export const AI_MODEL_CONFIGS: Record<AIModelType, AIModelConfig> = {
       "x-goog-api-key": apiKey,
     }),
     validate: (context: AIValidationContext) => !!(context.geminiApiKey && context.geminiModelId),
+  },
+  minimax: {
+    url: () => "https://api.minimax.io/v1/chat/completions",
+    requiresModelId: true,
+    defaultModel: "MiniMax-M2.7",
+    headers: (apiKey: string) => ({
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    }),
+    validate: (context: AIValidationContext) => !!context.minimaxApiKey,
+    supportsResponseFormat: false,
   },
 };

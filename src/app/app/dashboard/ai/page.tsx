@@ -8,6 +8,7 @@ import IconDoubao from "@/components/ai/icon/IconDoubao";
 import { useAIConfigStore } from "@/store/useAIConfigStore";
 import { cn } from "@/lib/utils";
 import IconOpenAi from "@/components/ai/icon/IconOpenAi";
+import IconMiniMax from "@/components/ai/icon/IconMiniMax";
 
 const AISettingsPage = () => {
   const {
@@ -19,6 +20,8 @@ const AISettingsPage = () => {
     openaiApiEndpoint,
     geminiApiKey,
     geminiModelId,
+    minimaxApiKey,
+    minimaxModelId,
     setDoubaoApiKey,
     setDoubaoModelId,
     setDeepseekApiKey,
@@ -27,6 +30,8 @@ const AISettingsPage = () => {
     setOpenaiApiEndpoint,
     setGeminiApiKey,
     setGeminiModelId,
+    setMinimaxApiKey,
+    setMinimaxModelId,
     selectedModel,
     setSelectedModel,
   } = useAIConfigStore();
@@ -40,7 +45,7 @@ const AISettingsPage = () => {
 
   const handleApiKeyChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "doubao" | "deepseek" | "openai" | "gemini"
+    type: "doubao" | "deepseek" | "openai" | "gemini" | "minimax"
   ) => {
     const newApiKey = e.target.value;
     if (type === "doubao") {
@@ -49,6 +54,8 @@ const AISettingsPage = () => {
       setDeepseekApiKey(newApiKey);
     } else if (type === "gemini") {
       setGeminiApiKey(newApiKey);
+    } else if (type === "minimax") {
+      setMinimaxApiKey(newApiKey);
     } else {
       setOpenaiApiKey(newApiKey);
     }
@@ -56,7 +63,7 @@ const AISettingsPage = () => {
 
   const handleModelIdChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "doubao" | "deepseek" | "openai" | "gemini"
+    type: "doubao" | "deepseek" | "openai" | "gemini" | "minimax"
   ) => {
     const newModelId = e.target.value;
     if (type === "doubao") {
@@ -65,6 +72,8 @@ const AISettingsPage = () => {
       setOpenaiModelId(newModelId);
     } else if (type === "gemini") {
       setGeminiModelId(newModelId);
+    } else if (type === "minimax") {
+      setMinimaxModelId(newModelId);
     }
   };
 
@@ -118,6 +127,16 @@ const AISettingsPage = () => {
       color: "text-amber-500",
       bgColor: "bg-amber-50 dark:bg-amber-950/50",
       isConfigured: !!(geminiApiKey && geminiModelId),
+    },
+    {
+      id: "minimax",
+      name: t("dashboard.settings.ai.minimax.title"),
+      description: t("dashboard.settings.ai.minimax.description"),
+      icon: IconMiniMax,
+      link: "https://platform.minimax.io",
+      color: "text-green-500",
+      bgColor: "bg-green-50 dark:bg-green-950/50",
+      isConfigured: !!minimaxApiKey,
     },
   ];
 
@@ -173,10 +192,10 @@ const AISettingsPage = () => {
                     aria-label={`Select ${model.name}`}
                     onClick={() => {
                       setSelectedModel(
-                        model.id as "doubao" | "deepseek" | "openai" | "gemini"
+                        model.id as "doubao" | "deepseek" | "openai" | "gemini" | "minimax"
                       );
                       setCurrentModel(
-                        model.id as "doubao" | "deepseek" | "openai" | "gemini"
+                        model.id as "doubao" | "deepseek" | "openai" | "gemini" | "minimax"
                       );
                     }}
                     className={cn(
@@ -236,12 +255,14 @@ const AISettingsPage = () => {
                             ? openaiApiKey
                             : model.id === "gemini"
                             ? geminiApiKey
+                            : model.id === "minimax"
+                            ? minimaxApiKey
                             : deepseekApiKey
                         }
                         onChange={(e) =>
                           handleApiKeyChange(
                             e,
-                            model.id as "doubao" | "deepseek" | "openai" | "gemini"
+                            model.id as "doubao" | "deepseek" | "openai" | "gemini" | "minimax"
                           )
                         }
                         type="password"
@@ -308,6 +329,25 @@ const AISettingsPage = () => {
                           value={geminiModelId}
                           onChange={(e) => handleModelIdChange(e, "gemini")}
                           placeholder={t("dashboard.settings.ai.gemini.modelId")}
+                          className={cn(
+                            "h-11",
+                            "bg-white dark:bg-gray-900",
+                            "border-gray-200 dark:border-gray-800",
+                            "focus:ring-2 focus:ring-primary/20"
+                          )}
+                        />
+                      </div>
+                    )}
+
+                    {model.id === "minimax" && (
+                      <div className="space-y-4">
+                        <Label className="text-base font-medium">
+                          {t("dashboard.settings.ai.minimax.modelId")}
+                        </Label>
+                        <Input
+                          value={minimaxModelId}
+                          onChange={(e) => handleModelIdChange(e, "minimax")}
+                          placeholder={t("dashboard.settings.ai.minimax.modelId")}
                           className={cn(
                             "h-11",
                             "bg-white dark:bg-gray-900",
